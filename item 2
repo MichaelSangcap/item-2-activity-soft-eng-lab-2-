@@ -1,0 +1,43 @@
+import math
+
+class QuadraticEquation:
+    def __init__(self, a, b, c):
+        # Private data fields
+        self.__a = a
+        self.__b = b
+        self.__c = c
+
+    # Getter methods
+    def getA(self):
+        return self.__a
+
+    def getB(self):
+        return self.__b
+
+    def getC(self):
+        return self.__c
+
+    # Method to get discriminant: b² - 4ac
+    def getDiscriminant(self):
+        return (self.__b ** 2) - (4 * self.__a * self.__c)
+
+    # Method to get root 1
+    def getRoot1(self):
+        discriminant = self.getDiscriminant()
+        if discriminant < 0:
+            return None  # No real roots
+        return (-self.__b + math.sqrt(discriminant)) / (2 * self.__a)
+
+    # Method to get root 2
+    def getRoot2(self):
+        discriminant = self.getDiscriminant()
+        if discriminant < 0:
+            return None  # No real roots
+        return (-self.__b - math.sqrt(discriminant)) / (2 * self.__a)
+
+# Example usage:
+eq = QuadraticEquation(1, -3, 2)  # Represents x^2 - 3x + 2 = 0
+
+print("Discriminant:", eq.getDiscriminant())
+print("Root 1:", eq.getRoot1())
+print("Root 2:", eq.getRoot2())
